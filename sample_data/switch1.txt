@@ -1,0 +1,167 @@
+####### show interfaces status #######
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/0     UPLINK-TO-CORE     connected    trunk      a-full  a-1G  10/100/1000BaseTX
+Gi0/1     SERVER-ESX-01      connected    trunk      a-full  a-1G  10/100/1000BaseTX
+Gi0/2     PRINTER-FLOOR2     connected    20         a-full  a-100 10/100/1000BaseTX
+Gi0/3     AP-FLOOR2-01       connected    30         a-full  a-100 10/100/1000BaseTX
+Gi0/4                        notconnect   1          auto    auto  10/100/1000BaseTX
+Gi0/5                        notconnect   1          auto    auto  10/100/1000BaseTX
+Gi0/6     MGMT-OOB           connected    99         a-full  a-100 10/100/1000BaseTX
+Gi0/7                        disabled     1          auto    auto  10/100/1000BaseTX
+Po1       LAG-TO-CORE        connected    trunk      a-full  a-1G
+
+####### show interfaces #######
+GigabitEthernet0/0 is up, line protocol is up (connected)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0100 (bia aabb.cc01.0100)
+  Description: UPLINK-TO-CORE
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/1 is up, line protocol is up (connected)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0101 (bia aabb.cc01.0101)
+  Description: SERVER-ESX-01
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/1.10 is up, line protocol is up
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0111 (bia aabb.cc01.0111)
+  Description: ESX-SERVERS-VLAN
+  Encapsulation 802.1Q Virtual LAN, Vlan ID 10
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+GigabitEthernet0/1.20 is up, line protocol is up
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0112 (bia aabb.cc01.0112)
+  Description: ESX-MGMT-VLAN
+  Encapsulation 802.1Q Virtual LAN, Vlan ID 20
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+GigabitEthernet0/2 is up, line protocol is up (connected)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0102 (bia aabb.cc01.0102)
+  Description: PRINTER-FLOOR2
+  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/3 is up, line protocol is up (connected)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0103 (bia aabb.cc01.0103)
+  Description: AP-FLOOR2-01
+  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/4 is down, line protocol is down (notconnect)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0104 (bia aabb.cc01.0104)
+  auto-duplex, auto-speed, media type is 10/100/1000BaseTX
+GigabitEthernet0/5 is down, line protocol is down (notconnect)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0105 (bia aabb.cc01.0105)
+  auto-duplex, auto-speed, media type is 10/100/1000BaseTX
+GigabitEthernet0/6 is up, line protocol is up (connected)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0106 (bia aabb.cc01.0106)
+  Description: MGMT-OOB
+  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+GigabitEthernet0/7 is administratively down, line protocol is down (disabled)
+  Hardware is Gigabit Ethernet, address is aabb.cc01.0107 (bia aabb.cc01.0107)
+  auto-duplex, auto-speed, media type is 10/100/1000BaseTX
+Port-channel1 is up, line protocol is up (connected)
+  Hardware is EtherChannel, address is aabb.cc01.0110 (bia aabb.cc01.0110)
+  Description: LAG-TO-CORE
+  Full-duplex, 1000Mb/s, media type is EtherChannel
+
+####### show running-config #######
+hostname switch1
+!
+vlan 10
+ name SERVERS
+vlan 20
+ name WORKSTATIONS
+vlan 30
+ name WIRELESS
+vlan 99
+ name MGMT
+!
+ip vrf MGMT
+ rd 65000:99
+!
+interface GigabitEthernet0/0
+ description UPLINK-TO-CORE
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10,20,30,99
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet0/1
+ description SERVER-ESX-01
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10,20
+ switchport mode trunk
+!
+interface GigabitEthernet0/1.10
+ description ESX-SERVERS-VLAN
+ encapsulation dot1Q 10
+ ip address 10.10.1.1 255.255.255.0
+!
+interface GigabitEthernet0/1.20
+ description ESX-MGMT-VLAN
+ encapsulation dot1Q 20
+ ip address 10.20.1.1 255.255.255.0
+ ip vrf forwarding MGMT
+!
+interface GigabitEthernet0/2
+ description PRINTER-FLOOR2
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/3
+ description AP-FLOOR2-01
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ switchport access vlan 1
+ switchport mode access
+!
+interface GigabitEthernet0/5
+ switchport access vlan 1
+ switchport mode access
+!
+interface GigabitEthernet0/6
+ description MGMT-OOB
+ switchport access vlan 99
+ switchport mode access
+ ip vrf forwarding MGMT
+ ip address 10.99.0.2 255.255.255.0
+!
+interface GigabitEthernet0/7
+ switchport access vlan 1
+ switchport mode access
+ shutdown
+!
+interface Port-channel1
+ description LAG-TO-CORE
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10,20,30,99
+ switchport mode trunk
+!
+end
+
+####### show cdp neighbors detail #######
+-------------------------
+Device ID: core-sw01.example.com
+Entry address(es):
+  IP address: 10.99.0.10
+Platform: cisco WS-C3850-48P,  Capabilities: Switch
+Interface: GigabitEthernet0/0,  Port ID (outgoing port): GigabitEthernet0/1
+Holdtime : 148 sec
+Version :
+Cisco IOS Software, Version 16.12.4
+advertisement version: 2
+Duplex: full
+
+-------------------------
+Device ID: esx01.example.com
+Entry address(es):
+  IP address: 10.10.0.10
+Platform: VMware ESXi,  Capabilities: Host
+Interface: GigabitEthernet0/1,  Port ID (outgoing port): vmnic0
+Holdtime : 162 sec
+Version :
+VMware ESXi 7.0.3
+advertisement version: 2
+Duplex: full
+
+####### show ip vrf interfaces #######
+Interface              IP-Address      VRF                              Protocol
+Gi0/1.20               10.20.1.1       MGMT                             up
+Gi0/6                  10.99.0.2       MGMT                             up

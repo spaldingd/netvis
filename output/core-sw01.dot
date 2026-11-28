@@ -1,0 +1,26 @@
+// Device diagram: core-sw01
+digraph G {
+  graph [rankdir=LR, splines=ortho, nodesep=0.4, ranksep=1.2, fontname="Helvetica"];
+  node  [fontname="Helvetica", fontsize=10, shape=plaintext];
+  edge  [fontname="Helvetica", fontsize=9, arrowhead=none, color="#607d8b"];
+
+  "core-sw01" [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" STYLE="rounded">
+<TR><TD COLSPAN="6" BGCOLOR="#1a3a5c" ALIGN="CENTER"><FONT COLOR="#ffffff" POINT-SIZE="13"><B>core-sw01</B></FONT></TD></TR>
+<TR BGCOLOR="#b0bec5"><TD><B>Port</B></TD><TD><B>Description</B></TD><TD><B>Mode</B></TD><TD><B>VLAN(s)</B></TD><TD><B>VRF</B></TD><TD><B>Neighbour</B></TD></TR>
+<TR><TD PORT="Gi0_0" BGCOLOR="#e3f2fd">Gi0/0</TD><TD BGCOLOR="#e3f2fd">UPLINK-TO-ROUTER</TD><TD BGCOLOR="#e3f2fd"><B>trunk</B></TD><TD BGCOLOR="#e3f2fd">10,20,30,40,50,99</TD><TD BGCOLOR="#e3f2fd"></TD><TD BGCOLOR="#e3f2fd">router01.example.com<BR/>Gi0/0/0</TD></TR>
+<TR><TD PORT="Gi0_1" BGCOLOR="#e3f2fd">Gi0/1</TD><TD BGCOLOR="#e3f2fd">DOWNLINK-TO-SW1</TD><TD BGCOLOR="#e3f2fd"><B>trunk</B></TD><TD BGCOLOR="#e3f2fd">10,20,30,99</TD><TD BGCOLOR="#e3f2fd"></TD><TD BGCOLOR="#e3f2fd">switch1.example.com<BR/>Gi0/0</TD></TR>
+<TR><TD PORT="Gi0_2" BGCOLOR="#e3f2fd">Gi0/2</TD><TD BGCOLOR="#e3f2fd">DOWNLINK-TO-SW2</TD><TD BGCOLOR="#e3f2fd"><B>trunk</B></TD><TD BGCOLOR="#e3f2fd">10,40,50,99</TD><TD BGCOLOR="#e3f2fd"></TD><TD BGCOLOR="#e3f2fd">switch2.example.com<BR/>Gi1/0/1</TD></TR>
+<TR><TD PORT="Gi0_3" BGCOLOR="#e3f2fd">Gi0/3</TD><TD BGCOLOR="#e3f2fd">SERVER-VMHOST-01</TD><TD BGCOLOR="#e3f2fd"><B>trunk</B></TD><TD BGCOLOR="#e3f2fd">10,20</TD><TD BGCOLOR="#e3f2fd"></TD><TD BGCOLOR="#e3f2fd"></TD></TR>
+<TR><TD PORT="Gi0_4" BGCOLOR="#f5f5f5">Gi0/4</TD><TD BGCOLOR="#f5f5f5"></TD><TD BGCOLOR="#f5f5f5">access</TD><TD BGCOLOR="#f5f5f5">1</TD><TD BGCOLOR="#f5f5f5"></TD><TD BGCOLOR="#f5f5f5"></TD></TR>
+<TR><TD PORT="Gi0_5" BGCOLOR="#f5f5f5">Gi0/5</TD><TD BGCOLOR="#f5f5f5"></TD><TD BGCOLOR="#f5f5f5">access</TD><TD BGCOLOR="#f5f5f5">1</TD><TD BGCOLOR="#f5f5f5"></TD><TD BGCOLOR="#f5f5f5"></TD></TR>
+<TR><TD PORT="Gi0_6" BGCOLOR="#e8f5e9">Gi0/6</TD><TD BGCOLOR="#e8f5e9">MGMT</TD><TD BGCOLOR="#e8f5e9">access</TD><TD BGCOLOR="#e8f5e9">99</TD><TD BGCOLOR="#e8f5e9">MGMT</TD><TD BGCOLOR="#e8f5e9"></TD></TR>
+<TR><TD PORT="Gi0_7" BGCOLOR="#fce4ec">Gi0/7</TD><TD BGCOLOR="#fce4ec"></TD><TD BGCOLOR="#fce4ec">access</TD><TD BGCOLOR="#fce4ec">1</TD><TD BGCOLOR="#fce4ec"></TD><TD BGCOLOR="#fce4ec"></TD></TR>
+</TABLE>>];
+
+  "router01_example_com" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="4" BGCOLOR="#fff9c4" STYLE="rounded"><TR><TD><B>router01.example.com</B><BR/>cisco ISR4331<BR/>10.99.0.254<BR/>Cisco IOS XE Software, Version 16.09.06<BR/><FONT POINT-SIZE="8">[CDP]</FONT></TD></TR></TABLE>>];
+  "core-sw01":"Gi0_0" -> "router01_example_com" [label="Gi0/0 -- Gi0/0/0", style=bold, color="#1565c0", fontcolor="#1565c0"];
+  "switch1_example_com" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="4" BGCOLOR="#fff9c4" STYLE="rounded"><TR><TD><B>switch1.example.com</B><BR/>cisco WS-C2960X-24TS<BR/>10.99.0.2<BR/>Cisco IOS Software, Version 15.2(7)E3<BR/><FONT POINT-SIZE="8">[CDP]</FONT></TD></TR></TABLE>>];
+  "core-sw01":"Gi0_1" -> "switch1_example_com" [label="Gi0/1 -- Gi0/0", style=bold, color="#1565c0", fontcolor="#1565c0"];
+  "switch2_example_com" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="4" BGCOLOR="#fff9c4" STYLE="rounded"><TR><TD><B>switch2.example.com</B><BR/>cisco WS-C2960X-24TS<BR/>10.99.1.1<BR/>Cisco IOS Software, Version 15.2(7)E3<BR/><FONT POINT-SIZE="8">[CDP]</FONT></TD></TR></TABLE>>];
+  "core-sw01":"Gi0_2" -> "switch2_example_com" [label="Gi0/2 -- Gi1/0/1", style=bold, color="#1565c0", fontcolor="#1565c0"];
+}
